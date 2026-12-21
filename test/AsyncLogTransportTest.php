@@ -120,4 +120,20 @@ class AsyncLogTransportTest extends TestCase {
             ))));
         $this->flushStrategy->flush();
     }
+
+    /**
+     * @expectedException LogHero\Client\AsyncFlushFailedException
+     * @expectedExceptionMessage LogHero\Client\APIAccessException: Call to URL /flush.php failed with status 0; Message:
+     */
+    public function testDumpSyncIfAsyncTriggerNotReachable() {
+        $this->logBuffer->push(createLogEvent('/page-1'));
+        $this->curlClientMock
+            ->expects($this->once())
+            ->method('getInfo')
+            ->willReturn(0);
+        $this->apiAccessStub
+            ->expects($this->once())
+            ->method('submitLogPackage');
+        $this->flushStrategy->flush();
+    }
 }

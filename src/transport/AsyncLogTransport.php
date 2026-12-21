@@ -43,7 +43,7 @@ class AsyncLogTransport extends LogTransport {
         $curlClient->setOpt(CURLOPT_CUSTOMREQUEST, 'GET');
         $curlClient->exec();
         $status = $curlClient->getInfo(CURLINFO_HTTP_CODE);
-        if ( $status >= 300 ) {
+        if ( $status < 200 || $status >= 300 ) {
             $errorMessage = $curlClient->error();
             $curlClient->close();
             throw new APIAccessException(
