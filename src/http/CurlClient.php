@@ -7,6 +7,7 @@ class CurlClient {
 
     public function __construct($url) {
         $this->curl = curl_init($url);
+        $this->setOpt(CURLOPT_RETURNTRANSFER, true);
     }
 
     public function setOpt($name, $value) {
