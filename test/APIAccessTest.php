@@ -113,4 +113,23 @@ class APIAccessTest extends TestCase {
         $this->apiAccess->submitLogPackage('LOG DATA');
     }
 
+    /**
+     * @expectedException LogHero\Client\APIAccessException
+     * @expectedExceptionMessage Call to URL https://test.loghero.io/logs/ failed with status 0; Message: Connection timed out
+     */
+    public function testExceptionIfApiNotReachable() {
+        $this->curlClientMock
+            ->expects($this->once())
+            ->method('getInfo')
+            ->willReturn(0);
+        $this->curlClientMock
+            ->expects($this->once())
+            ->method('error')
+            ->willReturn('Connection timed out');
+        $this->curlClientMock
+            ->expects($this->once())
+            ->method('close');
+        $this->apiAccess->submitLogPackage('LOG DATA');
+    }
+
 }

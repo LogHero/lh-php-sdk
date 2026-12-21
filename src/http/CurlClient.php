@@ -3,11 +3,16 @@ namespace LogHero\Client;
 
 
 class CurlClient {
+    const CONNECT_TIMEOUT_SECONDS = 3;
+    const TIMEOUT_SECONDS = 10;
+
     private $curl;
 
     public function __construct($url) {
         $this->curl = curl_init($url);
         $this->setOpt(CURLOPT_RETURNTRANSFER, true);
+        $this->setOpt(CURLOPT_CONNECTTIMEOUT, static::CONNECT_TIMEOUT_SECONDS);
+        $this->setOpt(CURLOPT_TIMEOUT, static::TIMEOUT_SECONDS);
     }
 
     public function setOpt($name, $value) {
