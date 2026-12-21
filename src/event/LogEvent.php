@@ -26,7 +26,7 @@ class LogEvent {
     }
 
     public function setLandingPagePath($landingPagePath) {
-        $this->landingPagePath = $landingPagePath;
+        $this->landingPagePath = static::withoutQueryString($landingPagePath);
         return $this;
     }
 
@@ -50,7 +50,7 @@ class LogEvent {
     }
 
     public function setReferer($referer) {
-        $this->referer = $referer;
+        $this->referer = static::withoutQueryString($referer);
         return $this;
     }
 
@@ -133,6 +133,10 @@ class LogEvent {
         $this->ensureSet($this->ipAddress, 'Ip address');
         $this->ensureSet($this->hostname, 'Hostname');
         $this->ensureSet($this->timestamp, 'Timestamp');
+    }
+
+    private static function withoutQueryString($url) {
+        return is_string($url) ? explode('?', $url, 2)[0] : $url;
     }
 
     private static function buildCidFromIPAndUserAgent($ipAddress, $userAgent) {

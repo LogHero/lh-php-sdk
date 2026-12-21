@@ -120,6 +120,17 @@ class LogEventTest extends TestCase {
         $this->assertNull($logEvent->row()[$this->refererColumnIdx]);
     }
 
+    public function testDoNotSendQueryStrings() {
+        $logEvent = $this->createValidLogEvent();
+        $logEvent->setLandingPagePath('/form/?email=jane@example.com&next=/a?b=c');
+        $logEvent->setReferer('https://www.example.com/search/?s=secret');
+        $row = array_combine($logEvent->columns(), $logEvent->row());
+        $this->assertEquals('/form/', $row['landingPage']);
+        $this->assertEquals('https://www.example.com/search/', $row['referer']);
+        $this->assertFalse(strpos(serialize($logEvent), 'jane@example.com'));
+        $this->assertFalse(strpos(serialize($logEvent), 'secret'));
+    }
+
     private function createValidLogEvent() {
         $logEvent = new LogEvent();
         $logEvent
